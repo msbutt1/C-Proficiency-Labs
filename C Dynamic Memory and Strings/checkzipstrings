@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+# List your new input files here
+INPUTS=("test_zip1.in" "test_zip2.in")
+
+# Loop over all input files
+for INPUT in "${INPUTS[@]}"; do
+
+  # Create output filenames based on the input filename
+  SAMPLE_OUT="sample_out_${INPUT}.txt"
+  MY_OUT="my_out_${INPUT}.txt"
+
+  # Run zip_strings_sample on INPUT
+  ./zip_strings_sample < "$INPUT" > "$SAMPLE_OUT"
+  
+  # Run a.out on INPUT
+  ./a.out < "$INPUT" > "$MY_OUT"
+  
+  # Compare the two output files
+  echo "Comparing outputs for $INPUT ..."
+  diff "$SAMPLE_OUT" "$MY_OUT"
+  echo "------------------------------------"
+done

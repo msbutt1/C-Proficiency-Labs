@@ -1,0 +1,35 @@
+#!/bin/bash
+
+if [ $# -ne 2 ]; then
+    echo "Usage: ./runTests <command> <test_set_file>" >&2
+    exit 1
+fi
+	
+command="$1"
+test_file="$2"
+
+if [ ! -f "$test_file" ]; then
+    echo "Test file, '$test_file' doesn't exist" >&2
+    exit 1 
+fi
+
+for stem in $(cat $test_file); do
+
+
+    tempfile=$(mktemp)
+
+    $command < "${stem}.in" > "$tempfile"
+
+    if diff -q "$tempfile" "${stem}.out" &>/dev/null; then
+        echo "Test $stem passed"
+        else
+        echo "Test $stem failed"
+            echo "Expected output:"
+            cat "${stem}.out"
+            echo "Actual output:"
+            cat "$tempfile"
+    fi
+
+    rm -f "$tempfile"
+
+done < "$test_file"

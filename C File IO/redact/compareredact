@@ -1,0 +1,52 @@
+#!/bin/bash
+# This script compares the output of a.out and the marker's redact_sample
+# using the provided sample files.
+
+# Sample 1
+echo "----------------------------------------"
+echo "Testing Sample 1"
+# Create temporary copies of the file to be redacted:
+cp /cshome/msbutt1/201-W25/lab9/redact/sample1.file sample1.my
+cp /cshome/msbutt1/201-W25/lab9/redact/sample1.file sample1.marker
+
+# Run your executable on sample1.my using sample1.in for redaction strings
+./a.out sample1.my < /cshome/msbutt1/201-W25/lab9/redact/sample1.in
+
+# Run the marker's executable on sample1.marker using the same redaction strings
+./redact_sample sample1.marker < /cshome/msbutt1/201-W25/lab9/redact/sample1.in
+
+# Compare the two resulting files
+if diff -q sample1.my sample1.marker > /dev/null; then
+    echo "Sample 1: Outputs match."
+else
+    echo "Sample 1: Outputs differ:"
+    diff sample1.my sample1.marker
+fi
+
+# Sample 2
+echo "----------------------------------------"
+echo "Testing Sample 2"
+# Create temporary copies of the file to be redacted:
+cp /cshome/msbutt1/201-W25/lab9/redact/sample2.file sample2.my
+cp /cshome/msbutt1/201-W25/lab9/redact/sample2.file sample2.marker
+
+# Run your executable on sample2.my using sample2.in for redaction strings
+./a.out sample2.my < /cshome/msbutt1/201-W25/lab9/redact/sample2.in
+
+# Run the marker's executable on sample2.marker using the same redaction strings
+./redact_sample sample2.marker < /cshome/msbutt1/201-W25/lab9/redact/sample2.in
+
+# Compare the two resulting files
+if diff -q sample2.my sample2.marker > /dev/null; then
+    echo "Sample 2: Outputs match."
+else
+    echo "Sample 2: Outputs differ:"
+    diff sample2.my sample2.marker
+fi
+
+# Cleanup temporary copies
+rm sample1.my sample1.marker sample2.my sample2.marker
+
+echo "----------------------------------------"
+echo "Comparison complete."
+ws
